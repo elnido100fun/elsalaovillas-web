@@ -1,0 +1,15 @@
+{
+  "name": "Morgana",
+  "short_name": "Morgana",
+  "lang": "es",
+  "id": "/morgana/",
+  "start_url": "/morgana/?abrir=1",
+  "scope": "/morgana/",
+  "display": "browser",
+  "background_color": "#4b5d73",
+  "theme_color": "#4b5d73",
+  "icons": [
+    {"src": "/morgana/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/morgana/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
