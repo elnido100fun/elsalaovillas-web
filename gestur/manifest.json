@@ -1,0 +1,15 @@
+{
+  "name": "Gestur El Salao",
+  "short_name": "Gestur",
+  "lang": "es",
+  "id": "/gestur/",
+  "start_url": "/gestur/?abrir=1",
+  "scope": "/gestur/",
+  "display": "browser",
+  "background_color": "#EDE8D0",
+  "theme_color": "#EDE8D0",
+  "icons": [
+    {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
