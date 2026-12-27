@@ -1,0 +1,15 @@
+{
+  "name": "Inglés",
+  "short_name": "Inglés",
+  "lang": "es",
+  "id": "/ingles/",
+  "start_url": "/ingles/?abrir=1",
+  "scope": "/ingles/",
+  "display": "browser",
+  "background_color": "#ffcf33",
+  "theme_color": "#ffcf33",
+  "icons": [
+    {"src": "/ingles/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/ingles/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
