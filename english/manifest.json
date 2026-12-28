@@ -1,0 +1,15 @@
+{
+  "name": "English",
+  "short_name": "English",
+  "lang": "fil",
+  "id": "/english/",
+  "start_url": "/english/?abrir=1",
+  "scope": "/english/",
+  "display": "browser",
+  "background_color": "#86c8ff",
+  "theme_color": "#86c8ff",
+  "icons": [
+    {"src": "/english/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/english/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
