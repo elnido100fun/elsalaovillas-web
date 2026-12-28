@@ -1,0 +1,15 @@
+{
+  "name": "Astig",
+  "short_name": "Astig",
+  "lang": "es",
+  "id": "/astig/",
+  "start_url": "/astig/?abrir=1",
+  "scope": "/astig/",
+  "display": "browser",
+  "background_color": "#35d3c3",
+  "theme_color": "#35d3c3",
+  "icons": [
+    {"src": "/astig/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/astig/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
