@@ -1,0 +1,15 @@
+{
+  "name": "Español",
+  "short_name": "Español",
+  "lang": "en",
+  "id": "/espanol/",
+  "start_url": "/espanol/?abrir=1",
+  "scope": "/espanol/",
+  "display": "browser",
+  "background_color": "#ffab5e",
+  "theme_color": "#ffab5e",
+  "icons": [
+    {"src": "/espanol/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/espanol/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
