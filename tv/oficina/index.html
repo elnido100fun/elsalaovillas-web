@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teles de El Salao</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#EDE8D0;color:#06402B;font:16px/1.5 system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0;font-size:26px;line-height:1.2}h2{margin:0 0 10px;font-size:19px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}header img{width:52px;height:52px}
+#av{padding:14px 16px;border-radius:10px;margin-bottom:16px;font-weight:600;background:#06402B;color:#fff}#av.mal{background:#a3261b}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin-bottom:16px}
+.c{background:#fff;border-radius:12px;padding:18px}.c p{margin:0 0 8px}.s{font-size:14px;color:#3d5f50}
+ul{margin:4px 0 10px;padding-left:20px}
+code{font:700 20px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em}
+label{display:block;font-size:14px;margin-bottom:10px}input{display:block;width:100%;margin-top:4px;font:inherit;min-height:44px;padding:8px 12px;border:1px solid #7d9488;border-radius:8px;color:#06402B;background:#fff}
+.r{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+button,a.b{display:inline-block;font:600 16px/1.2 system-ui,sans-serif;min-height:44px;padding:12px 20px;border-radius:8px;border:1px solid #06402B;background:#06402B;color:#fff;text-decoration:none;cursor:pointer}a.b{background:#fff;color:#06402B}
+button:disabled{opacity:.6}:focus-visible{outline:3px solid #d9502e;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<header><img src="/img/icon-512.png" alt=""><h1>Teles de El Salao</h1></header>
+<div id="av" role="status">Conectando…</div>
+<div id="z" hidden>
+<div class="g" id="vs"></div>
+<form id="fo">
+<div class="g"><div class="c"><h2>Wifi de la Villa 1</h2><label>Nombre de la red<input name="r1" maxlength="60" autocomplete="off"></label><label>Clave para los huéspedes<input name="c1" maxlength="80" autocomplete="off" spellcheck="false"></label></div>
+<div class="c"><h2>Wifi de la Villa 2</h2><label>Nombre de la red<input name="r2" maxlength="60" autocomplete="off"></label><label>Clave para los huéspedes<input name="c2" maxlength="80" autocomplete="off" spellcheck="false"></label></div></div>
+<div class="c" style="margin-bottom:16px"><h2>Restaurantes que llevan comida</h2><p class="s">Hasta cuatro. Si los dejas vacíos, no salen en la tele.</p><div id="rs"></div>
+<h2 style="margin-top:14px">El día de salida</h2><label>Qué hacer con las llaves, en inglés (máximo 60 letras)<input name="ll" maxlength="60" placeholder="Please leave them with our staff" autocomplete="off"></label></div>
+<button id="gu">Guardar y enviar a las teles</button>
+</form></div>
+<script>
+(function(){
+'use strict';
+var API='https://pzddsichdeamisjmswzx.supabase.co/rest/v1/rpc/',KEY='sb_publishable_v3L6GO64UDyfuAUHbl63MA_ov2egaJA';
+var $=function(i){return document.getElementById(i)},M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+// Gestur abre esta página con la llave y las estancias detrás de #. Se borra de la barra al momento.
+var P=new URLSearchParams(location.hash.slice(1)),k=P.get('k'),e=P.get('e'),D=null;
+if(location.hash)history.replaceState(null,'',location.pathname);
+try{if(k)sessionStorage.setItem('tv_k',k);else k=sessionStorage.getItem('tv_k')}catch(x){}
+function rpc(f,b){b.p_clave=k;return fetch(API+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('error '+r.status);return r.json()}).then(function(j){if(!j)throw new Error('clave');return j})}
+function di(t,mal){$('av').textContent=t;$('av').className=mal?'mal':''}
+function fa(x){di(x.message==='clave'||!k?'Abre esta página desde Gestur, con el botón «Ajustes de las teles».':'No se ha podido enviar. Comprueba internet y vuelve a pulsar el botón en Gestur.',true)}
+function fe(s){var a=s.split('-');return +a[2]+' '+M[a[1]-1]}
+function hace(t){if(!t)return 'Aún no se ha conectado.';var m=Math.round((Date.now()-new Date(t))/6e4);return m<6?'Encendida con la bienvenida puesta.':'Última conexión hace '+(m<60?m+' min':m<2880?Math.round(m/60)+' h':Math.round(m/1440)+' días')+'.'}
+function el(t,x,c){var n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n}
+function villas(){$('vs').textContent='';var hoy=new Date(Date.now()+288e5).toISOString().slice(0,10);
+  D.villas.forEach(function(v){var c=el('div',null,'c');c.appendChild(el('h2','Villa '+v.id));
+    var L=v.estancias.filter(function(s){return s.sale>=hoy}).sort(function(a,b){return a.entra<b.entra?-1:1});
+    if(L.length){var u=el('ul');L.forEach(function(s){u.appendChild(el('li',s.n+', del '+fe(s.entra)+' al '+fe(s.sale)))});c.appendChild(u)}else c.appendChild(el('p','Sin huéspedes: la tele muestra una bienvenida general.'));
+    c.appendChild(el('p',hace(v.visto),'s'));
+    var p=el('p','Código para la tele: ','s');p.appendChild(document.createElement('br'));p.appendChild(el('code',v.codigo));c.appendChild(p);
+    c.appendChild(el('p','En el navegador de la tele: elsalaovillas.com/tv','s'));
+    var a=el('a','Ver esta pantalla','b');a.href='/tv/?vista#'+v.codigo;a.target='_blank';a.rel='noopener';c.appendChild(a);$('vs').appendChild(c)})}
+function rellena(){var f=$('fo'),C=D.comun||{},i;[1,2].forEach(function(n){var w=D.villas[n-1].wifi||{};f['r'+n].value=w.red||'';f['c'+n].value=w.clave||''});f.ll.value=C.llaves||'';
+  $('rs').textContent='';for(i=0;i<4;i++){var r=(C.restaurantes||[])[i]||{},d=el('div',null,'r');[['n','Nombre',40],['t','Teléfono',30]].forEach(function(x){var l=el('label',x[1]),q=el('input');q.name=x[0]+'_'+i;q.maxLength=x[2];q.value=r[x[0]]||'';q.autocomplete='off';l.appendChild(q);d.appendChild(l)});$('rs').appendChild(d)}}
+function listo(j){D=j;$('z').hidden=false;villas()}
+function b64(s){return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})))}
+if(!k)fa(new Error('clave'));
+else{var q;try{q=e?rpc('tv_oficina_estancias',{p_estancias:b64(e)}):rpc('tv_oficina_leer',{})}catch(x){q=Promise.reject(x)}
+  q.then(function(j){listo(j);rellena();di(e?'Enviado. Las teles lo recogen en un par de minutos. Ya puedes cerrar esta página.':'Ajustes de las teles')}).catch(fa)}
+$('fo').onsubmit=function(ev){ev.preventDefault();var f=$('fo'),R=[],i,v=function(n){return f[n].value.trim()};for(i=0;i<4;i++)if(v('n_'+i))R.push({n:v('n_'+i),t:v('t_'+i)});
+  var C={};for(i in D.comun||{})C[i]=D.comun[i];C.restaurantes=R;C.llaves=v('ll');$('gu').disabled=true;
+  rpc('tv_oficina_ajustes',{p_wifi1:{red:v('r1'),clave:f.c1.value},p_wifi2:{red:v('r2'),clave:f.c2.value},p_comun:C}).then(function(j){listo(j);di('Guardado. Las teles lo recogen en un par de minutos.')}).catch(fa).then(function(){$('gu').disabled=false;window.scrollTo(0,0)})};
+})();
+</script>
+</main></body></html>

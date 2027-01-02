@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Salao Villas TV</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* --u es el 1 % del ancho útil de una pantalla 16:9: todo crece con la tele */
+:root{--u:1vw;--u:min(1vw,1.7778vh);--g:#06402B;--c:#EDE8D0;--k:#d9502e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#06402B;color:var(--c);font-family:'DM Sans',system-ui,sans-serif}
+#p{width:100vw;height:100vh;display:grid;grid-template-columns:63% 37%;grid-template-rows:minmax(0,1fr) auto;font-size:calc(1.5*var(--u));line-height:1.4}
+#f{position:relative;background:url(/img/portada-l.webp) 50% 40%/cover}
+#f.n{background-image:url(/img/night-pool-l.webp);background-position:50% 60%}
+#f::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(0deg,rgba(3,29,20,.95) 4%,rgba(3,29,20,.6) 38%,rgba(3,29,20,0) 72%)}
+#h{position:absolute;z-index:1;left:calc(4*var(--u));right:calc(3*var(--u));bottom:calc(3*var(--u));color:#fff}
+#h p{margin:0;font-size:calc(2.1*var(--u))}
+#h h1{font:400 calc(7*var(--u))/1 'Crimson Text',Georgia,serif;margin:calc(.6*var(--u)) 0 calc(1.2*var(--u));overflow-wrap:anywhere}
+#h h1.l{font-size:calc(5*var(--u))}
+#w{padding:calc(3*var(--u)) calc(3*var(--u)) calc(2*var(--u));display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.m{display:flex;align-items:center;font:600 calc(2.1*var(--u))/1.1 'Crimson Text',Georgia,serif}.m img{width:calc(4.6*var(--u));margin-right:calc(1.2*var(--u))}
+.q{display:grid;grid-template-columns:calc(12.5*var(--u)) minmax(0,1fr);grid-gap:calc(1.8*var(--u));align-items:center}
+.qr{background:#fff;border-radius:calc(.7*var(--u));padding:calc(.5*var(--u));line-height:0}.qr svg{width:100%;height:auto;display:block}
+.q b,.o b{display:block;font:600 calc(2.3*var(--u))/1.1 'Crimson Text',Georgia,serif;color:#fff}
+.q span{display:block;font-size:calc(1.35*var(--u));overflow-wrap:anywhere}.q strong{color:#fff}
+.o{border-top:calc(.12*var(--u)) solid rgba(255,255,255,.22);padding-top:calc(1.5*var(--u))}
+.o strong{display:block;color:#fff;font:400 calc(3.7*var(--u))/1.15 'Crimson Text',Georgia,serif}
+#n{grid-column:1/-1;height:calc(13.4*var(--u));background:var(--c);color:var(--g);display:grid;grid-template-columns:minmax(0,1fr) 25%;grid-gap:calc(2*var(--u));padding:calc(1.5*var(--u)) calc(3*var(--u)) 0 calc(4*var(--u))}
+#n h2{margin:0 0 calc(1*var(--u));font:700 calc(1.5*var(--u))/1.2 'DM Sans',sans-serif}#n h2 i{font-style:normal;font-weight:400;opacity:.85}
+#l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:calc(2*var(--u))}
+#n b{display:block;font:600 calc(2*var(--u))/1.15 'Crimson Text',Georgia,serif}#n span{display:block;font-size:calc(1.25*var(--u));line-height:1.3}
+.a{display:grid;grid-template-columns:calc(8.6*var(--u)) minmax(0,1fr);grid-gap:calc(1.2*var(--u));align-items:center;padding-bottom:calc(1.5*var(--u))}
+.a .qr{padding:calc(.3*var(--u))}
+/* Primera vez: escribir el código de la villa con el mando */
+#e{position:fixed;left:0;right:0;top:0;bottom:0;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#e h1{font:400 44px/1.1 'Crimson Text',Georgia,serif;color:#fff;margin:18px 0 6px}#e p{margin:0 0 22px;font-size:20px}
+#e form{display:flex;flex-wrap:wrap;justify-content:center;margin:-6px}#e input,#e button{font:600 28px/1 'DM Sans',sans-serif;border:0;border-radius:10px;padding:18px 22px;margin:6px}
+#e input{width:300px;max-width:100%;letter-spacing:.12em;text-align:center;color:var(--g);background:#fff}#e button{background:var(--c);color:var(--g)}
+#e :focus{outline:5px solid var(--k);outline-offset:3px}#er{min-height:30px;margin-top:18px!important;color:#ffd9cc}
+</style>
+</head>
+<body>
+<main id="p" hidden>
+<section id="f"><div id="h"><p id="s"></p><h1 id="t"></h1><p id="d"></p></div></section>
+<section id="w"><div class="m"><img src="/img/mark.png" alt="">El Salao Villas</div>
+<div class="q" id="wi"><div class="qr" id="wq"></div><div><b>Wi-Fi</b><span>Scan with your phone camera</span><span style="margin-top:.5em">Network: <strong id="wr"></strong></span><span id="wp">Password: <strong id="wc"></strong></span></div></div>
+<div class="o"><b id="ot"></b><strong id="od"></strong><span id="oh"></span></div></section>
+<section id="n"><div><h2 id="ti"></h2><div id="l"></div></div>
+<div class="a"><div class="qr" id="aq"></div><div><b>Need anything?</b><span>WhatsApp us<br>+63 945 285 6962</span></div></div></section>
+</main>
+<div id="e" hidden><img src="/img/mark.png" alt="" width="110" height="110"><h1>El Salao Villas</h1><p>Escribe el código de esta villa. Solo se pide una vez.</p>
+<form id="ef"><input id="ec" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8" aria-label="Código de la villa"><button>Entrar</button></form><p id="er" role="status"></p></div>
+<script src="qr.js"></script>
+<script>
+(function(){
+'use strict';
+var API='https://pzddsichdeamisjmswzx.supabase.co/rest/v1/rpc/',KEY='sb_publishable_v3L6GO64UDyfuAUHbl63MA_ov2egaJA';
+var $=function(i){return document.getElementById(i)};
+var vista=/[?&]vista\b/.test(location.search),D=null,paso=0,cod='';
+function lee(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function pon(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+// El código va detrás de # (no llega a ningún servidor) y así queda guardado también en el favorito
+cod=(location.hash.slice(1)||(vista?'':lee('tv_codigo'))).toLowerCase().replace(/[^a-z]/g,'');
+var HI={es:'Te damos la bienvenida',de:'Herzlich willkommen',ro:'Bine ați venit',it:'Ti diamo il benvenuto',fr:'Bienvenue',pt:'Boas-vindas',nl:'Welkom',ru:'Добро пожаловать',ko:'환영합니다',ja:'ようこそ',zh:'欢迎您',pl:'Witamy',lt:'Sveiki atvykę',sk:'Vitajte',el:'Καλώς ήρθατε',he:'ברוכים הבאים',ar:'مرحبًا بكم',hi:'स्वागत है',th:'ยินดีต้อนรับ',tl:'Maligayang pagdating'};
+var BYE={es:'Gracias por tu visita',de:'Vielen Dank für Ihren Besuch',ro:'Vă mulțumim pentru vizită',it:'Grazie della visita',fr:'Merci de votre visite',pt:'Muito obrigado',nl:'Bedankt voor uw bezoek',ru:'Спасибо',ko:'감사합니다',ja:'ありがとうございました',zh:'谢谢您',pl:'Dziękujemy',lt:'Ačiū',sk:'Ďakujeme',el:'Ευχαριστούμε',he:'תודה',ar:'شكرًا',hi:'धन्यवाद',th:'ขอบคุณ',tl:'Salamat'};
+var DIA=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function fe(s,dia){var a=s.split('-').map(Number);return (dia?DIA[new Date(Date.UTC(a[0],a[1]-1,a[2])).getUTCDay()]+' ':'')+a[2]+' '+MES[a[1]-1]}
+// Filipinas va siempre 8 horas por delante de UTC
+function ahora(){var m=/[?&]cuando=([\dT:-]+)/.exec(location.search);return vista&&m?m[1]:new Date(Date.now()+288e5).toISOString().slice(0,16)}
+function qr(el,t){if(el.__t===t)return;el.__t=t;var q=qrcode(0,'M');q.addData(unescape(encodeURIComponent(t)),'Byte');q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true})}
+function wq(s){return String(s).replace(/([\\;,:"])/g,'\\$1')}
+// Hasta las 11:30 del día de salida manda quien se va; después, quien entra ese día
+function quien(){var a=ahora(),h=a.slice(0,10),t=a.slice(11),L=D.estancias||[],i,e;
+  for(i=0;i<L.length;i++){e=L[i];if(e.sale===h&&t<'11:30')return {e:e,sal:true}}
+  for(i=0;i<L.length;i++){e=L[i];if(e.entra<=h&&h<e.sale)return {e:e,sal:false}}
+  return null}
+var F1=['House rules','',[['No smoking inside','Please use the smoking area'],['Adults only','Two guests per villa'],['No parties','Quiet, private place'],['No pets','Thank you for understanding']]],
+F2=['At your service','Just ask us or send a WhatsApp',[['Boat tours','Lagoons, beaches and islands'],['Scooter rental','Explore at your own pace'],['Transfers','Airport and around El Nido'],['Massage and nails','We book it for you']]];
+function pinta(){if(!D)return;
+  var q=quien(),e=q&&q.e,sal=q&&q.sal,C=D.comun||{},W=D.wifi||{},i=e&&e.i,F;
+  $('f').className=!e||sal?'n':'';
+  $('s').textContent=!e?'El Nido, Palawan':sal?(BYE[i]||'We loved having you'):(HI[i]||'Your villa is ready');$('s').dir='auto';
+  $('t').textContent=!e?'Your private escape':(sal?'Safe travels, ':'Welcome, ')+e.n;$('t').className=$('t').textContent.length>17?'l':'';
+  $('d').textContent=!e?'Two private pool villas, designed for couples':sal?'We hope to see you again in El Nido':'Your stay: '+fe(e.entra)+' to '+fe(e.sale);
+  $('ot').textContent=!e?'Check-in':sal?'Check-out today':'Check-out';
+  $('od').textContent=!e?'2:00 to 5:00 pm':sal?'Before 11:00 am':fe(e.sale,true);
+  $('oh').textContent=!e?'':sal?'Late check-out: ask us, subject to availability':'Between 9:00 and 11:00 am';
+  $('wi').style.visibility=W.red?'':'hidden';
+  if(W.red){$('wr').textContent=W.red;$('wc').textContent=W.clave||'';$('wp').hidden=!W.clave;qr($('wq'),W.clave?'WIFI:T:WPA;S:'+wq(W.red)+';P:'+wq(W.clave)+';;':'WIFI:T:nopass;S:'+wq(W.red)+';;')}
+  qr($('aq'),'https://wa.me/639452856962');
+  if(sal)F=[['Before you go','',(C.llaves?[['The keys',C.llaves]]:[]).concat([['Don’t forget','Chargers, passports, swimwear'],['Luggage','Ask us if we can keep it for you'],['Transfer','We can arrange your ride']])]];
+  else{F=[F1,F2];var R=(C.restaurantes||[]).filter(function(r){return r&&r.n});if(R.length)F.push(['Food delivery','Order by phone, delivered to your villa',R.slice(0,4).map(function(r){return [r.n,r.t||'']})])}
+  var x=F[paso%F.length];$('ti').textContent=x[0];if(x[1]){var s=document.createElement('i');s.textContent=' · '+x[1];$('ti').appendChild(s)}
+  $('l').textContent='';x[2].forEach(function(r){var d=document.createElement('div'),b=document.createElement('b'),p=document.createElement('span');b.textContent=r[0];p.textContent=r[1];d.appendChild(b);d.appendChild(p);$('l').appendChild(d)});
+}
+function pide(t){$('p').hidden=true;$('e').hidden=false;$('er').textContent=t||'';$('ec').focus()}
+function carga(){if(!cod)return pide();
+  return fetch(API+'tv_leer',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({p_codigo:cod,p_vista:vista})})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){if(!j){if(!vista)pon('tv_codigo','');D=null;cod='';return pide('Ese código no es correcto. Míralo en Gestur, en «Ajustes de las teles».')}
+    D=j;if(!vista){pon('tv_codigo',cod);pon('tv_datos',JSON.stringify({c:cod,d:j}))}
+    if(location.hash.slice(1)!==cod)history.replaceState(null,'',location.pathname+location.search+'#'+cod);
+    $('e').hidden=true;$('p').hidden=false;pinta()})
+  .catch(function(){if(D)return; // sin internet: lo último que se recibió
+    try{var g=JSON.parse(lee('tv_datos'));if(g&&g.c===cod){D=g.d;$('e').hidden=true;$('p').hidden=false;return pinta()}}catch(e){}
+    pide('No hay conexión. Comprueba el wifi de la tele.')})}
+$('ef').onsubmit=function(ev){ev.preventDefault();cod=$('ec').value.toLowerCase().replace(/[^a-z]/g,'');if(!cod)return pide();$('er').textContent='Conectando…';carga()};
+// Evita que la tele se quede en reposo mientras se ve la bienvenida, si el navegador lo permite
+function despierta(){if(navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){despierta();if(cod)carga()}});
+// Botón OK del mando: pantalla completa
+function llena(){var d=document.documentElement;if($('p').hidden||document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen().catch(function(){});despierta()}
+document.addEventListener('keydown',function(e){if(e.key==='Enter')llena()});document.addEventListener('click',llena);
+setInterval(function(){paso++;pinta()},10000);
+setInterval(function(){if(cod)carga()},120000);
+despierta();carga();
+})();
+</script>
+</body>
+</html>
