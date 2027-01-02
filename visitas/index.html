@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visitas de la web de El Salao</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/png" href="/img/favicon-64.png">
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#EDE8D0;color:#06402B;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}header img{width:48px;height:48px}h1{margin:0;font-size:25px;line-height:1.2;flex:1 1 220px}h2{margin:0 0 10px;font-size:18px}
+select{font:inherit;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #06402B;background:#fff;color:#06402B}
+#av{background:#fff;border-left:6px solid #d9502e;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.c{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}.k .c b{display:block;font-size:36px;line-height:1.15}.s{font-size:14px;color:#3d5f50}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 16px}
+#b{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid #7d9488}#b div{flex:1;height:100%;display:flex;align-items:flex-end}#b i{display:block;width:100%;background:#06402B;border-radius:3px 3px 0 0}#b div:hover i{background:#d9502e}
+.e{display:flex;justify-content:space-between;margin-top:6px}
+table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #e3e0cf}td:last-child{text-align:right;font-weight:700;width:64px;font-variant-numeric:tabular-nums}td span{display:block;height:5px;background:#ACBDA2;border-radius:3px;margin-top:3px;min-width:2px}
+</style></head><body><main>
+<header><img src="/img/icon-512.png" alt=""><h1>Visitas de la web de El Salao</h1><select id="p" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 3 meses</option><option value="365">Último año</option></select></header>
+<div id="av" role="status">Cargando…</div>
+<div id="z" hidden><div class="k"><div class="c"><span class="s">Visitas</span><b id="v"></b><span class="s" id="va"></span></div><div class="c"><span class="s">Clics para reservar</span><b id="r"></b><span class="s">Booking y Airbnb</span></div><div class="c"><span class="s">Clics para escribiros</span><b id="w"></b><span class="s">WhatsApp y correo</span></div><div class="c"><span class="s">Desde el móvil</span><b id="m"></b><span class="s" id="pp"></span></div></div>
+<div class="c"><h2 id="bt"></h2><div id="b"></div><div class="e s"><span id="b0"></span><span id="bm"></span><span id="b1"></span></div></div>
+<div class="g"><div class="c"><h2>De dónde vienen</h2><table id="o"></table></div><div class="c"><h2>En qué pulsan</h2><table id="cl"></table></div><div class="c"><h2>Qué páginas miran</h2><table id="pa"></table></div>
+<div class="c"><h2>Cómo leerlo</h2><p class="s" style="margin:0 0 8px">Una visita es cada vez que alguien llega a la web desde fuera. Si la misma persona vuelve otro día, cuenta otra vez.</p><p class="s" style="margin:0 0 8px">Un clic para reservar es alguien que pasa a Booking o Airbnb. No significa que haya reservado.</p><p class="s" style="margin:0 0 8px">«Directo» es quien escribe la dirección o llega desde una app que no dice de dónde viene.</p><p class="s" style="margin:0">Este aparato ya no cuenta como visita, porque has abierto este informe en él. Las teles, Gestur y las apps de idiomas tampoco cuentan.</p></div></div></div>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)},k=new URLSearchParams(location.hash.slice(1)).get('k');
+if(location.hash)history.replaceState(null,'',location.pathname);
+try{if(k)sessionStorage.setItem('tv_k',k);else k=sessionStorage.getItem('tv_k')}catch(e){}
+var M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],f=function(s){var a=s.split('-');return +a[2]+' '+M[a[1]-1]},nf=function(n){return Number(n).toLocaleString('es-ES')};
+var O={google:'Google','otros-buscadores':'Otros buscadores',ia:'ChatGPT y otras IA',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',booking:'Booking',airbnb:'Airbnb',whatsapp:'WhatsApp','guia-100fun':'Guía 100% Fun',directo:'Directo',otras:'Otras webs'};
+var C={booking:'Booking',airbnb:'Airbnb',whatsapp:'WhatsApp',correo:'Correo',instagram:'Instagram',tiktok:'TikTok',mapa:'Cómo llegar (mapa)'};
+var P={'/':'Portada (inglés)','/es/':'Portada (español)','/legal/':'Aviso legal (inglés)','/es/aviso-legal/':'Aviso legal (español)','/el-nido-travel-guide/':'Guía de El Nido (inglés)','/es/guia-el-nido/':'Guía de El Nido (español)','/where-to-eat-in-lio/':'Comer en Lio (inglés)','/es/donde-comer-en-lio/':'Comer en Lio (español)','/where-to-eat-in-el-nido-town/':'Comer en el pueblo (inglés)','/es/donde-comer-en-el-nido-pueblo/':'Comer en el pueblo (español)','/things-to-do-near-lio-el-nido/':'Qué hacer cerca (inglés)','/es/que-hacer-cerca-de-lio-el-nido/':'Qué hacer cerca (español)','/getting-around-lio-el-nido/':'Cómo moverse (inglés)','/es/como-moverse-lio-el-nido/':'Cómo moverse (español)'};
+function tabla(id,x,N){var L=Object.keys(x).sort(function(a,b){return x[b]-x[a]}).slice(0,14),mx=L.length?x[L[0]]:1;$(id).textContent='';if(!L.length){$(id).insertRow().insertCell().textContent='Todavía nada.';return}
+  L.forEach(function(q){var r=$(id).insertRow(),c=r.insertCell(),s=document.createElement('span');c.textContent=N[q]||q;s.style.width=x[q]/mx*100+'%';c.appendChild(s);r.insertCell().textContent=nf(x[q])})}
+function pinta(j){var c=j.clics,d=j.dias,n=+$('p').value;
+  // Por semanas cuando el periodo es largo
+  var paso=n>100?7:1,B=[];for(var i=0;i<d.length;i+=paso){var g=d.slice(i,i+paso);B.push({a:g[0].d,z:g[g.length-1].d,n:g.reduce(function(s,y){return s+y.n},0)})}
+  $('v').textContent=nf(j.visitas);$('va').textContent=j.desde&&j.desde<j.ini&&j.antes?'Periodo anterior: '+nf(j.antes):j.desde?'Contando desde el '+f(j.desde):'El contador acaba de empezar';
+  $('r').textContent=nf((c.booking||0)+(c.airbnb||0));$('w').textContent=nf((c.whatsapp||0)+(c.correo||0));$('m').textContent=j.visitas?Math.round(j.movil/j.visitas*100)+' %':'—';$('pp').textContent=nf(j.paginas)+' páginas vistas en total';
+  var mx=Math.max.apply(null,B.map(function(y){return y.n}).concat(1));$('bt').textContent=paso>1?'Visitas por semana':'Visitas por día';$('b').textContent='';
+  B.forEach(function(y){var o=document.createElement('div'),q=document.createElement('i');o.title=(y.a===y.z?f(y.a):f(y.a)+' – '+f(y.z))+': '+y.n+' visitas';q.style.height=y.n/mx*100+'%';o.appendChild(q);$('b').appendChild(o)});
+  $('b0').textContent=f(j.ini);$('b1').textContent='hoy';$('bm').textContent='máximo: '+mx;
+  tabla('o',j.origenes,O);tabla('cl',c,C);tabla('pa',j.pags,P);$('z').hidden=false;$('av').hidden=true}
+function carga(){if(!k){$('av').textContent='Abre este informe desde Gestur, con el botón «Visitas de la web».';return}
+  fetch('https://pzddsichdeamisjmswzx.supabase.co/rest/v1/rpc/web_informe',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_v3L6GO64UDyfuAUHbl63MA_ov2egaJA'},body:JSON.stringify({p_clave:k,p_dias:+$('p').value})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j){k='';return carga()}try{localStorage.setItem('no_contar','1')}catch(e){}pinta(j)}).catch(function(){$('av').hidden=false;$('av').textContent='No se ha podido cargar. Comprueba internet y recarga la página.'})}
+$('p').onchange=carga;carga();
+})();
+</script></main></body></html>
