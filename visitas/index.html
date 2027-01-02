@@ -2,18 +2,21 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visitas de la web de El Salao</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/png" href="/img/favicon-64.png">
 <style>
+/* Mismos colores, letra y cajas que Gestur */
+:root{color-scheme:light;--bg:#f4f6f9;--card:#fff;--tx:#1c2430;--mut:#6b7686;--line:#e2e6ec;--acc:#1e3a5f;--acct:#fff;--bad:#b3261e;--neu:#e8edf4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12171f;--card:#1b222d;--tx:#e8edf4;--mut:#93a0b3;--line:#2c3644;--acc:#6fa3e0;--acct:#0f1620;--bad:#ff8a80;--neu:#2a3442}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:#EDE8D0;color:#06402B;font:16px/1.5 system-ui,sans-serif}main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}header img{width:48px;height:48px}h1{margin:0;font-size:25px;line-height:1.2;flex:1 1 220px}h2{margin:0 0 10px;font-size:18px}
-select{font:inherit;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid #06402B;background:#fff;color:#06402B}
-#av{background:#fff;border-left:6px solid #d9502e;border-radius:8px;padding:12px 16px;margin-bottom:16px}
-.c{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}.k .c b{display:block;font-size:36px;line-height:1.15}.s{font-size:14px;color:#3d5f50}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:0 16px}
-#b{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid #7d9488}#b div{flex:1;height:100%;display:flex;align-items:flex-end}#b i{display:block;width:100%;background:#06402B;border-radius:3px 3px 0 0}#b div:hover i{background:#d9502e}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Arial,Helvetica,sans-serif}main{max-width:1500px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}header img{width:44px;height:44px}header div{flex:1 1 220px}h1{margin:0;font-size:20px}h2{margin:0 0 8px;font-size:14px}
+select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.c,#av{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.k .c{margin:0}.k .c b{display:block;font-size:20px;margin-top:2px}.s{color:var(--mut);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px;margin-top:14px}.g .c{margin:0}
+#b{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line)}#b div{flex:1;height:100%;display:flex;align-items:flex-end}#b i{display:block;width:100%;background:var(--acc);border-radius:3px 3px 0 0}#b div:hover i{opacity:.7}
 .e{display:flex;justify-content:space-between;margin-top:6px}
-table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px solid #e3e0cf}td:last-child{text-align:right;font-weight:700;width:64px;font-variant-numeric:tabular-nums}td span{display:block;height:5px;background:#ACBDA2;border-radius:3px;margin-top:3px;min-width:2px}
+table{width:100%;border-collapse:separate;border-spacing:0}td{padding:6px 8px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;width:64px}td span{display:block;height:6px;background:var(--acc);border-radius:3px;margin-top:3px;min-width:2px}
 </style></head><body><main>
-<header><img src="/img/icon-512.png" alt=""><h1>Visitas de la web de El Salao</h1><select id="p" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 3 meses</option><option value="365">Último año</option></select></header>
+<header><img src="/img/icon-512.png" alt=""><div><h1>Visitas de la web</h1><span class="s">Gestur El Salao Villas · elsalaovillas.com</span></div><select id="p" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 3 meses</option><option value="365">Último año</option></select></header>
 <div id="av" role="status">Cargando…</div>
 <div id="z" hidden><div class="k"><div class="c"><span class="s">Visitas</span><b id="v"></b><span class="s" id="va"></span></div><div class="c"><span class="s">Clics para reservar</span><b id="r"></b><span class="s">Booking y Airbnb</span></div><div class="c"><span class="s">Clics para escribiros</span><b id="w"></b><span class="s">WhatsApp y correo</span></div><div class="c"><span class="s">Desde el móvil</span><b id="m"></b><span class="s" id="pp"></span></div></div>
 <div class="c"><h2 id="bt"></h2><div id="b"></div><div class="e s"><span id="b0"></span><span id="bm"></span><span id="b1"></span></div></div>
